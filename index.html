@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCS Campus Map Portal</title>
+<meta name="claude:search" content="Campus wayfinding portal with a sign-in screen and a rotating 3D model of a five-storey U-shaped school building with left, center and right wings. Search a room number, office or floor and the building lifts the floors apart and drops a pin on the room. Red, white and pastel design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="auth" id="auth">
+  <div class="abg"></div>
+  <div class="acard">
+    <div class="brand"><div class="logo">CCS</div>Campus Map Portal</div>
+    <h2 id="at">Welcome back</h2>
+    <div class="tabs" id="tabs" data-i="0"><span class="pill"></span><button class="tab on" data-m="in" type="button">Sign in</button><button class="tab" data-m="up" type="button">Create account</button></div>
+    <div id="nmw" hidden><label for="nm">Full name</label><input id="nm" type="text" autocomplete="name" placeholder="Last name, First name"></div>
+    <label for="em">School email</label><input id="em" type="email" autocomplete="email" placeholder="juan.delacruz@school.edu.ph">
+    <label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" placeholder="Enter your password"><button class="ib" id="eye" type="button" aria-label="Show password">👁</button></div>
+    <div class="err" id="ae"></div>
+    <button class="btn pri full" id="sub" type="button"><span class="sp"></span><span class="tx" id="stx">Sign in</span></button>
+    <button class="btn full g" id="guest" type="button">Continue as guest</button>
+    <button class="btn full g" id="qrA" type="button">Get the portal QR code</button>
+  </div>
+</section>
+
+<div id="app" hidden>
+<header><div class="brand"><div class="logo">CCS</div>Campus Map Portal</div>
+  <div class="hr"><span class="hi" id="hi"></span><button class="btn sm on" data-v="map" type="button">Map</button><button class="btn sm" data-v="admin" id="admTab" type="button" hidden>Admin</button><button class="btn sm" id="qrH" type="button">QR code</button><button class="btn sm" id="out" type="button">Log out</button></div></header>
+
+<main id="mapView">
+  <section class="panel">
+    <h2>Find a room</h2>
+    <div class="sw"><span>🔎</span><input id="q" type="text" placeholder="Room number, office, or floor (e.g. 305, AVR, 5th)" autocomplete="off"></div>
+    <ul id="res"></ul>
+    <div class="fl" id="fl"></div>
+    <div id="info" class="info" hidden></div>
+  </section>
+  <section class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div id="lbl" hidden></div>
+    <div id="nogl" hidden>3D view needs WebGL. Your search results still show the floor and wing.</div>
+    <div class="ctl"><button class="ib" id="zi" type="button" aria-label="Zoom in">＋</button><button class="ib" id="zo" type="button" aria-label="Zoom out">－</button><button class="ib on" id="spin" type="button" aria-label="Auto rotate">⟳</button><button class="ib" id="rst" type="button" aria-label="Reset view">⌂</button></div>
+    <div class="hint">Drag to rotate</div>
+    <div class="leg"><span>Left</span><span>Center</span><span>Right</span></div>
+  </section>
+</main>
+
+<main id="adminView" hidden style="display:block">
+  <div class="ad">
+    <section class="panel"><h2>Add a room</h2>
+      <div class="ad"><div><label for="rno">Room number</label><input id="rno" type="text" placeholder="e.g. 308"></div><div><label for="rnm">Name</label><input id="rnm" type="text" placeholder="e.g. Computer Lab"></div>
+      <div><label for="rf">Floor</label><select id="rf"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div><label for="rw">Wing</label><select id="rw"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div></div>
+      <button class="btn pri full" id="add" type="button">Add room</button><div class="err" id="re"></div>
+      <button class="btn full g" id="seed" type="button" hidden>Load starter rooms</button></section>
+    <section class="panel"><h2>All rooms</h2><ul id="rl" style="max-height:420px"></ul><p class="hi">Only editors of this page can change rooms.</p></section>
+  </div>
+</main>
+</div>
+
+<div class="md" id="md" hidden role="dialog" aria-modal="true" aria-label="Portal QR code">
+  <div class="mc"><h2>Scan to open the portal</h2><div id="qrb">Loading…</div>
+    <input id="qu" type="text" readonly aria-label="Portal link">
+    <div class="err" id="qm" style="color:var(--muted)"></div>
+    <div class="row"><button class="btn pri" id="qc" type="button">Copy link</button><button class="btn" id="qx" type="button">Close</button></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
